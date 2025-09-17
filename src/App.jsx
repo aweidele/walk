@@ -1,35 +1,61 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import goals from "./data/goals.json";
+import distances from "./data/distances.json";
+import { daysBetween, roundToDecimal } from "./functions";
+
+distances.sort((a, b) => a.miles - b.miles);
 
 function App() {
-  const [count, setCount] = useState(0)
+  const { startDate, endDate } = goals;
+  const start = new Date(startDate);
+  const end = new Date(endDate);
+  const today = new Date();
 
+  const totalDays = daysBetween(start, end);
+  const daysSinceStart = daysBetween(start, today);
+  const daysRemaining = daysBetween(today, end);
   return (
     <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
+      <div className="flex gap-10 p-10">
+        <div>
+          <div>Welcome</div>
+          <div>{startDate}</div>
+          <div>{endDate}</div>
+          <ul>
+            <li>
+              <strong>Total Days:</strong> {totalDays}
+            </li>
+            <li>
+              <strong>Days since start:</strong> {daysSinceStart}
+            </li>
+            <li>
+              <strong>Days remaining:</strong> {daysRemaining}
+            </li>
+          </ul>
+        </div>
+        <div>
+          <ul className="inline-grid grid-cols-4 gap-x-1">
+            <li className="col-span-4 grid grid-cols-subgrid py-1 border-b-1 border-b-slate-300 text-xs">
+              <strong>Destination</strong>
+              <strong>Distance</strong>
+              <strong>Avg. Miles per day</strong>
+              <strong>Avg. Miles per days remaining</strong>
+            </li>
+            {distances.map((item) => (
+              <li
+                className="col-span-4 grid grid-cols-subgrid py-1 border-b-1 border-b-slate-300"
+                key={item.dest}
+              >
+                <span>{item.dest}</span>
+                <span>{item.miles}</span>
+                <span>{roundToDecimal(item.miles / totalDays, 2)}</span>
+                <span>{roundToDecimal(item.miles / daysRemaining, 2)}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
     </>
-  )
+  );
 }
 
-export default App
+export default App;

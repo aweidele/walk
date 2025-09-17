@@ -1,0 +1,50 @@
+[
+  {
+    "dest": "Boston",
+    "miles": 437
+  },
+  {
+    "dest": "Montreal",
+    "miles": 552
+  },
+  {
+    "dest": "Nashville",
+    "miles": 711
+  },
+  {
+    "dest": "Louisville",
+    "miles": 604
+  },
+  {
+    "dest": "Chicago",
+    "miles": 679
+  },
+  {
+    "dest": "Charlotte",
+    "miles": 421
+  },
+  {
+    "dest": "Atlanta",
+    "miles": 675
+  },
+  {
+    "dest": "St. Louis",
+    "miles": 812
+  },
+  {
+    "dest": "Kansas City",
+    "miles": 1082
+  },
+  {
+    "dest": "San Francisco",
+    "miles": 2810
+  },
+  {
+    "dest": "Austin",
+    "miles": 1574
+  },
+  {
+    "dest": "Omaha",
+    "miles": 1132
+  }
+]
